@@ -88,45 +88,55 @@ export default function Navbar() {
 
       {/* Desktop & Tablet Floating Liquid-Glass Navbar */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-3 sm:px-6 lg:px-10 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-3 sm:px-5 lg:px-6 ${
           scrolled ? 'py-2.5' : 'py-4'
         }`}
       >
         <div
-          className={`mx-auto max-w-7xl rounded-2xl liquid-glass transition-all duration-500 ${
-            scrolled ? 'px-4 py-2.5 shadow-glass' : 'px-5 py-3.5'
+          className={`mx-auto w-full max-w-[1400px] rounded-2xl liquid-glass transition-all duration-500 ${
+            scrolled ? 'px-3 sm:px-4 py-2.5 shadow-glass' : 'px-3.5 sm:px-5 py-3'
           }`}
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-2 lg:gap-3 min-w-0">
             {/* Left: Brand Logo + Location Selector */}
-            <div className="flex items-center gap-4">
-              <Link to="/" className="flex items-center gap-2.5 group">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-orange via-brand-coral to-red-600 flex items-center justify-center text-white shadow-lg shadow-brand-orange/30 group-hover:scale-105 transition-transform">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-orange via-brand-coral to-red-600 flex items-center justify-center text-white shadow-lg shadow-brand-orange/30 group-hover:scale-105 transition-transform">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight block leading-none">
+                  <span className="font-display font-extrabold text-base sm:text-lg tracking-tight block leading-none whitespace-nowrap">
                     CRAVE<span className="text-brand-orange">.</span>ATELIER
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400 font-semibold block mt-0.5">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 font-semibold block mt-0.5 whitespace-nowrap">
                     Haute Delivery
                   </span>
                 </div>
               </Link>
 
-              {/* Floating Location Pill */}
+              {/* Compact Location Button (< 2xl) */}
               <button
                 onClick={() => setLocationModalOpen(true)}
-                className="hidden xl:flex items-center gap-2.5 pl-3 pr-3.5 py-1.5 rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-brand-orange/10 border border-charcoal-900/10 dark:border-white/10 transition-all group"
+                className="flex 2xl:hidden h-9 w-9 items-center justify-center rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-brand-orange/15 border border-charcoal-900/10 dark:border-white/10 transition-all text-brand-orange shrink-0"
+                title={`Delivering to: ${currentLocation.label} (${currentLocation.eta})`}
+                aria-label="Select delivery location"
               >
-                <div className="w-7 h-7 rounded-lg bg-brand-orange/15 text-brand-orange flex items-center justify-center">
-                  <MapPin className="w-4 h-4" />
+                <MapPin className="w-4 h-4" />
+              </button>
+
+              {/* Floating Location Pill (2xl+) */}
+              <button
+                onClick={() => setLocationModalOpen(true)}
+                className="hidden 2xl:flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-brand-orange/10 border border-charcoal-900/10 dark:border-white/10 transition-all group shrink-0"
+              >
+                <div className="w-6 h-6 rounded-lg bg-brand-orange/15 text-brand-orange flex items-center justify-center">
+                  <MapPin className="w-3.5 h-3.5" />
                 </div>
                 <div className="text-left">
-                  <p className="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold leading-none">
-                    Delivering to • {currentLocation.eta}
+                  <p className="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold leading-none whitespace-nowrap">
+                    {currentLocation.eta}
                   </p>
-                  <p className="text-xs font-bold text-charcoal-950 dark:text-white truncate max-w-[165px] mt-0.5">
+                  <p className="text-xs font-bold text-charcoal-950 dark:text-white truncate max-w-[130px] mt-0.5">
                     {currentLocation.label}
                   </p>
                 </div>
@@ -135,14 +145,14 @@ export default function Navbar() {
             </div>
 
             {/* Center: Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 bg-charcoal-900/5 dark:bg-white/[0.04] p-1 rounded-xl border border-charcoal-900/5 dark:border-white/10">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-charcoal-900/5 dark:bg-white/[0.04] p-1 rounded-xl border border-charcoal-900/5 dark:border-white/10 shrink-0">
               {navLinks.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    className={`relative px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                       isActive
                         ? 'text-white'
                         : 'text-zinc-600 dark:text-zinc-300 hover:text-charcoal-950 dark:hover:text-white'
@@ -161,7 +171,7 @@ export default function Navbar() {
               })}
               <Link
                 to="/admin"
-                className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
+                className={`relative px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1 transition-all ${
                   location.pathname.startsWith('/admin')
                     ? 'bg-amber-500 text-charcoal-950 font-bold'
                     : 'text-amber-600 dark:text-amber-400 hover:bg-amber-500/10'
@@ -172,17 +182,18 @@ export default function Navbar() {
               </Link>
             </nav>
 
-            {/* Right: Smart Search, FoodCoins, Favorites, Cart, Theme, Profile */}
-            <div className="flex items-center gap-2">
+            {/* Right: Smart Search, FoodCoins, Theme, Favorites, Cart, Profile */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Instant Search Trigger */}
               <button
                 onClick={() => setSearchModalOpen(true)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-brand-orange/15 border border-charcoal-900/10 dark:border-white/10 transition-all text-xs text-zinc-600 dark:text-zinc-300"
+                className="flex h-9 items-center gap-2 px-2.5 xl:px-3 rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-brand-orange/15 border border-charcoal-900/10 dark:border-white/10 transition-all text-xs text-zinc-600 dark:text-zinc-300 shrink-0"
                 title="Search dishes, kitchens, cuisines (Ctrl+K)"
+                aria-label="Open search"
               >
-                <Search className="w-4 h-4 text-brand-orange" />
-                <span className="hidden md:inline font-medium">Crave search...</span>
-                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] rounded bg-charcoal-900/10 dark:bg-white/10 text-zinc-500 dark:text-zinc-400 font-mono">
+                <Search className="w-4 h-4 text-brand-orange shrink-0" />
+                <span className="hidden 2xl:inline font-medium whitespace-nowrap">Search...</span>
+                <kbd className="hidden xl:inline-block px-1.5 py-0.5 text-[10px] rounded bg-charcoal-900/10 dark:bg-white/10 text-zinc-500 dark:text-zinc-400 font-mono">
                   ⌘K
                 </kbd>
               </button>
@@ -190,17 +201,17 @@ export default function Navbar() {
               {/* FoodCoins Clay Badge */}
               <Link
                 to="/profile"
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-500 text-xs font-bold hover:scale-105 transition-transform"
+                className="hidden xl:flex h-9 items-center gap-1.5 px-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-500 text-xs font-bold hover:scale-105 transition-transform shrink-0"
                 title="Your Loyalty FoodCoins"
               >
-                <Coins className="w-3.5 h-3.5" />
+                <Coins className="w-3.5 h-3.5 shrink-0" />
                 <span>{user?.foodCoins || 1480}</span>
               </Link>
 
               {/* Theme Toggle */}
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2.5 rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-brand-orange/15 border border-charcoal-900/10 dark:border-white/10 transition-all"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-brand-orange/15 border border-charcoal-900/10 dark:border-white/10 transition-all shrink-0"
                 aria-label="Toggle theme"
               >
                 {theme === 'dark' ? (
@@ -213,12 +224,13 @@ export default function Navbar() {
               {/* Favorites */}
               <Link
                 to="/favorites"
-                className="relative p-2.5 rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-rose-500/15 border border-charcoal-900/10 dark:border-white/10 transition-all group"
+                className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-rose-500/15 border border-charcoal-900/10 dark:border-white/10 transition-all group shrink-0"
                 title="Saved Favorites"
+                aria-label="Saved Favorites"
               >
                 <Heart className="w-4 h-4 text-zinc-700 dark:text-zinc-200 group-hover:text-rose-500 transition-colors" />
                 {totalFavorites > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-cream-50 dark:ring-charcoal-950">
                     {totalFavorites}
                   </span>
                 )}
@@ -228,11 +240,12 @@ export default function Navbar() {
               <motion.button
                 whileTap={{ scale: 0.94 }}
                 onClick={() => setCartOpen(true)}
-                className="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-orange to-brand-coral text-white font-bold text-xs shadow-lg shadow-brand-orange/30 hover:shadow-brand-orange/50 transition-all"
+                className="relative flex h-9 items-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-brand-orange to-brand-coral text-white font-bold text-xs shadow-lg shadow-brand-orange/30 hover:shadow-brand-orange/50 transition-all shrink-0"
+                aria-label="Open cart drawer"
               >
-                <ShoppingBag className="w-4 h-4" />
-                <span className="hidden sm:inline">Bag</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-black/25 text-[11px] font-extrabold">
+                <ShoppingBag className="w-4 h-4 shrink-0" />
+                <span className="hidden xl:inline whitespace-nowrap">Bag</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-black/25 text-[11px] font-extrabold leading-none">
                   {totalCartItems}
                 </span>
               </motion.button>
@@ -241,19 +254,23 @@ export default function Navbar() {
               {isAuthenticated && user ? (
                 <button
                   onClick={() => navigate('/profile')}
-                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-white/10 border border-charcoal-900/10 dark:border-white/10 transition-all"
+                  className="flex h-9 items-center gap-2 p-1 2xl:pl-1.5 2xl:pr-2.5 rounded-xl bg-charcoal-900/5 dark:bg-white/5 hover:bg-white/10 border border-charcoal-900/10 dark:border-white/10 transition-all shrink-0"
+                  title={`${user.name} Profile`}
+                  aria-label="Open profile"
                 >
                   <img
                     src={user.avatar}
                     alt={user.name}
                     className="w-7 h-7 rounded-lg object-cover ring-1 ring-brand-orange/50"
                   />
-                  <span className="hidden xl:inline text-xs font-bold max-w-[90px] truncate">{user.name.split(' ')[0]}</span>
+                  <span className="hidden 2xl:inline text-xs font-bold max-w-[80px] truncate">
+                    {user.name.split(' ')[0]}
+                  </span>
                 </button>
               ) : (
                 <button
                   onClick={() => setAuthModalOpen(true)}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal-900 dark:bg-white text-white dark:text-charcoal-950 text-xs font-bold"
+                  className="flex h-9 items-center gap-1.5 px-3 rounded-xl bg-charcoal-900 dark:bg-white text-white dark:text-charcoal-950 text-xs font-bold whitespace-nowrap shrink-0"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>Sign In</span>
